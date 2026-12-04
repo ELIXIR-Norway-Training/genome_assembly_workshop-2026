@@ -9,12 +9,12 @@ To run Merqury, create a new directory named `merqury`.
 ```
 #!/bin/bash
 #SBATCH --job-name=merqury
-#SBATCH --account=nn9984k
+#SBATCH --account=nn9986k
 #SBATCH --time=4:0:0
 #SBATCH --mem-per-cpu=2G
 #SBATCH --ntasks-per-node=10
 
-eval "$(/cluster/projects/nn9984k/miniforge3/bin/conda shell.bash hook)" 
+eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 
 conda activate merqury
 
@@ -33,7 +33,7 @@ merqury.sh $j.meryl $2 $3 $4 > $4_merqury.out 2> $4_merqury.err
 Create a run.sh script with the following content (modify so it corresponds to what you have, prefix can be any name you want for your analysis):
 
 ```
-sbatch /cluster/projects/nn9984k/scripts/run_merqury.sh reads.fastq.gz hap1.fasta hap2.fasta prefix
+sbatch /cluster/projects/nn9986k/scripts/run_merqury.sh reads.fastq.gz hap1.fasta hap2.fasta prefix
 ```
 
 ## Interpreting a Merqury assembly spectrum plot
@@ -47,7 +47,7 @@ These are two of the Merqury plots generated for the EBP-Nor assembled Svalbard 
 Open a new terminal window, navigate to a folder where you want to place your Merqury png-files, and copy them using this line of code:
 
 ```
-scp -r <username>@saga.sigma2.no:/cluster/projects/nn9984k/work/<username>/assembly/merqury/"*.png" .
+scp -r <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<username>/assembly/merqury/"*.png" .
 ```
 
 Look at the k-mer spectrum plots that you generated for *Athalia rosae* and answer these questions:
@@ -64,7 +64,7 @@ Running the script took about 10 minutes when testing.
 
 ## Software versions used
 ```
-eval "$(/cluster/projects/nn9984k/miniforge3/bin/conda shell.bash hook)" 
+eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 conda activate merqury
 conda list
 ```

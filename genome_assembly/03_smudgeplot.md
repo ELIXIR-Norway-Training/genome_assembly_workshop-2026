@@ -7,12 +7,12 @@ The creators of GenomeScope2 created another way to visualize and estimate the p
 ```
 #!/bin/bash
 #SBATCH --job-name=smudgeplot
-#SBATCH --account=nn9984k
+#SBATCH --account=nn9986k
 #SBATCH --time=4:0:0
 #SBATCH --mem-per-cpu=20G
 #SBATCH --ntasks-per-node=5
 
-eval "$(/cluster/projects/nn9984k/miniforge3/bin/conda shell.bash hook)" 
+eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 
 conda activate smudgescope
 
@@ -40,10 +40,10 @@ smudgeplot.py hetkmers -o kmcdb_L"$L"_U"$U" < kmcdb_L"$L"_U"$U".dump
 smudgeplot.py plot kmcdb_L"$L"_U"$U"_coverages.tsv
 ```
 
-We have set up this script for you. What you need to do is to create a run.sh in your working folder (`/cluster/projects/nn9984k/work/<username>/assembly/smudgeplot`) with this content (with `nano` for instance): 
+We have set up this script for you. What you need to do is to create a run.sh in your working folder (`/cluster/projects/nn9986k/work/<username>/assembly/smudgeplot`) with this content (with `nano` for instance): 
  
 ```
-sbatch /cluster/projects/nn9984k/scripts/run_smudgeplot.sh /cluster/projects/nn9984k/data/iyAthRosa1/genomic_data/pacbio/ERR6548410_22x.fastq.gz
+sbatch /cluster/projects/nn9986k/scripts/run_smudgeplot.sh /cluster/projects/nn9986k/data/iyAthRosa1/genomic_data/pacbio/ERR6548410_22x.fastq.gz
 ```
 
 When you have done this, you can submit to the cluster by typing `sh run.sh`.
@@ -64,12 +64,12 @@ Here we see that based on the coverage of the heterozygous kmer pairs, the most 
 Which is the most represented haplotype for the coleseed sawfly? To look at the plots you created, open a new terminal window, and navigate to a directory where you want to place your files. When you have found the place where you want to save them, use this code to copy them to your local computer:
 
 ```
-scp -r <username>@saga.sigma2.no:/cluster/projects/nn9984k/work/<username>/assembly/smudgeplot/*.png .
+scp -r <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<username>/assembly/smudgeplot/*.png .
 #in some shells you might need to do this:
-#scp -r <username>@saga.sigma2.no:/cluster/projects/nn9984k/work/<username>/assembly/smudgeplot/"*.png" .
+#scp -r <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<username>/assembly/smudgeplot/"*.png" .
 ```
 
-We also have a set of backups at `/cluster/projects/nn9984k/data/iyAthRosa1/smudgeplot` which you can look at instead if there were some issues with your job.
+We also have a set of backups at `/cluster/projects/nn9986k/data/iyAthRosa1/smudgeplot` which you can look at instead if there were some issues with your job.
 
 (And we have uploaded them here: [smudgeplot_smudgeplot.png](smudgeplot_smudgeplot.png) and [smudgeplot_smudgeplot_log10.png](smudgeplot_smudgeplot_log10.png).)
 
@@ -77,7 +77,7 @@ You can look at the plot [here](smudgeplot_smudgeplot_log10.png).
 
 ## Software versions used
 ```
-eval "$(/cluster/projects/nn9984k/miniforge3/bin/conda shell.bash hook)" 
+eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 conda activate smudgescope
 conda list
 ```

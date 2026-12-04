@@ -7,30 +7,30 @@ Contaminants can end up in your assemblies in various different ways. Maybe some
 ```
 #!/bin/bash
 #SBATCH --job-name=fcsgx
-#SBATCH --account=nn9984k
+#SBATCH --account=nn9986k
 #SBATCH --partition=bigmem
 #SBATCH --time=4:0:0
 #SBATCH --mem-per-cpu=50G
 #SBATCH --ntasks-per-node=10
 
-eval "$(/cluster/projects/nn9984k/miniforge3/bin/conda shell.bash hook)" 
+eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 
-export SHM_LOC=/cluster/projects/nn9984k/opt/fcs/
-export GXDB_LOC=/cluster/projects/nn9984k/opt/fcs/
+export SHM_LOC=/cluster/projects/nn9986k/opt/fcs/
+export GXDB_LOC=/cluster/projects/nn9986k/opt/fcs/
 
 echo "GX_NUM_CORES=10" > env.txt
 
 PREFIX=${1%.*}
 
-python3 /cluster/projects/nn9984k/opt/fcs/fcs.py \
---image /cluster/projects/nn9984k/opt/fcs/fcs-gx.sif \
+python3 /cluster/projects/nn9986k/opt/fcs/fcs.py \
+--image /cluster/projects/nn9986k/opt/fcs/fcs-gx.sif \
 screen genome --fasta $1 \
 --tax-id $2 \
 --out-dir ./gx_out/ \
 --gx-db  "${GXDB_LOC}/gxdb"
 
-cat $1 | python3 /cluster/projects/nn9984k/opt/fcs/fcs.py \
---image /cluster/projects/nn9984k/opt/fcs/fcs-gx.sif \
+cat $1 | python3 /cluster/projects/nn9986k/opt/fcs/fcs.py \
+--image /cluster/projects/nn9986k/opt/fcs/fcs-gx.sif \
 clean genome \
 --action-report ./gx_out/*.fcs_gx_report.txt --output ${PREFIX}.decon.fasta --contam-fasta-out contam.fasta
 
@@ -39,7 +39,7 @@ clean genome \
 As we have done earlier, we have set up this script for you. Create a run.sh in your working folder (`/projects/ec146/work/<username>/assembly/fcsgx`) with this content (with `nano` for instance):
 
 ```
-sbatch /cluster/projects/nn9984k/scripts/run_fcsgx.sh assembly.fasta \
+sbatch /cluster/projects/nn9986k/scripts/run_fcsgx.sh assembly.fasta \
 taxonomy_id
 ```
 
@@ -51,7 +51,7 @@ Due to the limited number of bigmem nodes, we should coordinate this step so onl
 
 After running the decontamination script, which foreign contaminants did you find?
 
-If you were unable to run it, you can take a look at the results of a previous run at ` /cluster/projects/nn9984k/data/iyAthRosa1/fcsgx/iyAthRosa_scaffolds_final.37344.taxonomy_22x_h1.rpt` and `/cluster/projects/nn9984k/data/iyAthRosa1/fcsgx/iyAthRosa_scaffolds_final.37344.fcs_gx_report_22x_h1.txt `. 
+If you were unable to run it, you can take a look at the results of a previous run at ` /cluster/projects/nn9986k/data/iyAthRosa1/fcsgx/iyAthRosa_scaffolds_final.37344.taxonomy_22x_h1.rpt` and `/cluster/projects/nn9986k/data/iyAthRosa1/fcsgx/iyAthRosa_scaffolds_final.37344.fcs_gx_report_22x_h1.txt `. 
 
 
 

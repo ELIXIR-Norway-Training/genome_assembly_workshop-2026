@@ -15,12 +15,12 @@ As with the other programs in the assembly pipeline, we have set up a script for
 ```
 #!/bin/bash
 #SBATCH --job-name=curation
-#SBATCH --account=nn9984k
+#SBATCH --account=nn9986k
 #SBATCH --time=4:0:0
 #SBATCH --mem-per-cpu=2G
 #SBATCH --ntasks-per-node=5
 
-eval "$(/cluster/projects/nn9984k/miniforge3/bin/conda shell.bash hook)" 
+eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 
 conda activate curation
 
@@ -58,13 +58,13 @@ samtools index coverage_pri.bam
 bamCoverage -b coverage_pri.bam -o coverage.bw
 
 #gaps
-singularity run /cluster/projects/nn9984k/opt/rapid-curation/rapid_hic_software/runGap.sif -t $1
+singularity run /cluster/projects/nn9986k/opt/rapid-curation/rapid_hic_software/runGap.sif -t $1
 
 #repeats
-singularity run /cluster/projects/nn9984k/opt/rapid-curation/rapid_hic_software/runRepeat.sif -t $1
+singularity run /cluster/projects/nn9986k/opt/rapid-curation/rapid_hic_software/runRepeat.sif -t $1
 
 #telomers
-singularity run /cluster/projects/nn9984k/opt/rapid-curation/rapid_hic_software/runTelo.sif -t $1 -s TTAGG
+singularity run /cluster/projects/nn9986k/opt/rapid-curation/rapid_hic_software/runTelo.sif -t $1 -s TTAGG
 
 cp bwa_map.pretext $1.pretext
 
@@ -89,13 +89,13 @@ mkdir -p data
 mkdir -p out
 
 #or use your own
-cat /cluster/projects/nn9984k/data/iyAthRosa1/fcsgx/iyAthRosa_scaffolds_final_22x_h1.decon.fasta |sed "s/>/>H1_/g" > data/ref.fa 
-cat /cluster/projects/nn9984k/data/iyAthRosa1/fcsgx/iyAthRosa_scaffolds_final_22x_h2.decon.fasta |sed "s/>/>H2_/g" > data/ref.fa 
+cat /cluster/projects/nn9986k/data/iyAthRosa1/fcsgx/iyAthRosa_scaffolds_final_22x_h1.decon.fasta |sed "s/>/>H1_/g" > data/ref.fa 
+cat /cluster/projects/nn9986k/data/iyAthRosa1/fcsgx/iyAthRosa_scaffolds_final_22x_h2.decon.fasta |sed "s/>/>H2_/g" > data/ref.fa 
 
-sbatch /cluster/projects/nn9984k/scripts/run_rapidcuration.sh iyAthRosa \
-/cluster/projects/nn9984k/data/iyAthRosa1/genomic_data/hic/ERR6054981_1_50x.fastq.gz \
-/cluster/projects/nn9984k/data/iyAthRosa1/genomic_data/hic/ERR6054981_2_50x.fastq.gz \
-/cluster/projects/nn9984k/data/iyAthRosa1/genomic_data/pacbio/ERR6548410_22x.fastq.gz
+sbatch /cluster/projects/nn9986k/scripts/run_rapidcuration.sh iyAthRosa \
+/cluster/projects/nn9986k/data/iyAthRosa1/genomic_data/hic/ERR6054981_1_50x.fastq.gz \
+/cluster/projects/nn9986k/data/iyAthRosa1/genomic_data/hic/ERR6054981_2_50x.fastq.gz \
+/cluster/projects/nn9986k/data/iyAthRosa1/genomic_data/pacbio/ERR6548410_22x.fastq.gz
 ```
 
 After this is finished, you should have an iyAthRosa.pretext file which can be used for manual curation. 
@@ -103,7 +103,7 @@ After this is finished, you should have an iyAthRosa.pretext file which can be u
 If you don´t want to wait for your scripts to finish, and you want to start curating right away, we have provided the file you need to do so. To download the PRETEXT file to your local computer, open a new terminal window, navigate to where you want to place the file, and use the code below:
 
 ```
-scp -r <username>@saga.sigma2.no:/cluster/projects/nn9984k/data/iyAthRosa1/pretext/iyAthRosa_30x.pretext .
+scp -r <username>@saga.sigma2.no:/cluster/projects/nn9986k/data/iyAthRosa1/pretext/iyAthRosa_30x.pretext .
 
 ```
 
@@ -111,7 +111,7 @@ There is also a version based on 22x PacBio reads in the same location. One diff
 
 ## Software versions used
 ```
-eval "$(/cluster/projects/nn9984k/miniforge3/bin/conda shell.bash hook)" 
+eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 conda activate curation
 conda list
 ```

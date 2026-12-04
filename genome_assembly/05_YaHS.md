@@ -7,12 +7,12 @@ If Hifiasm has completetd, than congratulations: you have created your sawfly as
 ```
 #!/bin/bash
 #SBATCH --job-name=yahs
-#SBATCH --account=nn9984k
+#SBATCH --account=nn9986k
 #SBATCH --time=4:0:0
 #SBATCH --mem-per-cpu=20G
 #SBATCH --ntasks-per-node=5
 
-eval "$(/cluster/projects/nn9984k/miniforge3/bin/conda shell.bash hook)" 
+eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 
 conda activate yahs
 
@@ -42,17 +42,17 @@ fi
 
 ```
 
-Again, we have set up this script for you. Create a run.sh in your working folder (`/cluster/projects/nn9984k/work/<username>/assembly/yahs`) with this content (with `nano` for instance):
+Again, we have set up this script for you. Create a run.sh in your working folder (`/cluster/projects/nn9986k/work/<username>/assembly/yahs`) with this content (with `nano` for instance):
 
 ```
 ln -s ../hifiasm/iyAthRosa.hic.hap1.p_ctg.fa .
 
-#or link from /cluster/projects/nn9984k/data/iyAthRosa1/assembly/22x/iyAthRosa.hic.hap1.p_ctg.fa if you are not done yet with the assembly (or from /cluster/projects/nn9984k/data/iyAthRosa1/assembly/26x or /cluster/projects/nn9984k/data/iyAthRosa1/assembly/30x)
+#or link from /cluster/projects/nn9986k/data/iyAthRosa1/assembly/22x/iyAthRosa.hic.hap1.p_ctg.fa if you are not done yet with the assembly (or from /cluster/projects/nn9986k/data/iyAthRosa1/assembly/26x or /cluster/projects/nn9986k/data/iyAthRosa1/assembly/30x)
 
-sbatch /cluster/projects/nn9984k/scripts/run_yahs.sh iyAthRosa.hic.hap1.p_ctg.fa \
+sbatch /cluster/projects/nn9986k/scripts/run_yahs.sh iyAthRosa.hic.hap1.p_ctg.fa \
 iyAthRosa \
-/cluster/projects/nn9984k/data/iyAthRosa1/genomic_data/hic/ERR6054981_1_50x.fastq.gz \
-/cluster/projects/nn9984k/data/iyAthRosa1/genomic_data/hic/ERR6054981_2_50x.fastq.gz
+/cluster/projects/nn9986k/data/iyAthRosa1/genomic_data/hic/ERR6054981_1_50x.fastq.gz \
+/cluster/projects/nn9986k/data/iyAthRosa1/genomic_data/hic/ERR6054981_2_50x.fastq.gz
 ```
 
 Make sure to check that you link the correct file from the correct folder!
@@ -64,7 +64,7 @@ Here we have simplified matters a bit and we will only scaffold one of the haplo
 
 ## Software versions used
 ```
-eval "$(/cluster/projects/nn9984k/miniconda3/bin/conda shell.bash hook)" 
+eval "$(/cluster/projects/nn9986k/miniconda3/bin/conda shell.bash hook)" 
 conda activate yahs
 conda list
 ```
