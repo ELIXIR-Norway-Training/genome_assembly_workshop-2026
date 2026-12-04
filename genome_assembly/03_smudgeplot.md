@@ -23,7 +23,7 @@ smudgeplot hetmers ../kmers/${prefix}_reads.kmer.db -L 10 -t 10 -o ${prefix}_smu
 smudgeplot all ${prefix}_smudgeplot_pairs.smu -o ${prefix}
 ```
 
-We have set up this script for you. What you need to do is to create a run.sh in your working folder (`/cluster/projects/nn9986k/work/<username>/assembly/smudgeplot`) with this content (with `nano` for instance): 
+We have set up this script for you. What you need to do is to create a run.sh in your working folder (`/cluster/projects/nn9986k/work/<username>/smudgeplot`) with this content (with `nano` for instance): 
  
 ```
 sbatch /cluster/projects/nn9986k/scripts/smudgeplot.sh pacbio 
@@ -44,14 +44,14 @@ This is a smudgeplot generated for the EBP-Nor river lamprey (*Lampetra fluviati
 
 ![smudgeplot_riverlamprey](https://user-images.githubusercontent.com/110542053/206215771-1649b262-b685-4946-a869-397ff69ce533.png)
 
-Here we see that based on the coverage of the heterozygous kmer pairs, the most represented haplotype structure for the river lamprey is diploid. 
+Here we see that based on the coverage of the heterozygous k-mer pairs, the most represented haplotype structure for the river lamprey is diploid. 
 
-Which is the most represented haplotype for the coleseed sawfly? To look at the plots you created, open a new terminal window, and navigate to a directory where you want to place your files. When you have found the place where you want to save them, use this code to copy them to your local computer:
+Which is the most represented haplotype for *Amylomyces rouxii*? To look at the plots you created, open a new terminal window, and navigate to a directory where you want to place your files. When you have found the place where you want to save them, use this code to copy them to your local computer:
 
 ```
-scp -r <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<username>/assembly/smudgeplot/*.png .
+scp -r <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<username>/smudgeplot/*.png .
 #in some shells you might need to do this:
-#scp -r <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<username>/assembly/smudgeplot/"*.png" .
+#scp -r <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<username>/smudgeplot/"*.png" .
 ```
 
 We also have a set of backups at `/cluster/projects/nn9986k/data/iyAthRosa1/smudgeplot` which you can look at instead if there were some issues with your job.
