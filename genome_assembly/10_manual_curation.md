@@ -135,6 +135,9 @@ minimap2 version 2.31
 
 samtools version 1.25
 
+seqtk version 1.5
+
+tidk version 0.5
 
 |[Previous](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/day1_genome_assembly/09_decontamination.md)|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/11_pretextview.md)|
 |---|---|
