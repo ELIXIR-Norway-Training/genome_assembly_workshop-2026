@@ -4,7 +4,7 @@ Now it is time to evaluate the assemblies you have created, starting with **gfas
 
 ## Evaluating the gfastats results
 
-Run this code in the terminal command line on the hifiasm assemblies (iyAthRosa.hic.hap1.p_ctg.fa and iyAthRosa.hic.hap2.p_ctg.fa), on the scaffolded assembly (iyAthRosa_scaffolds_final), and fill out the table below. If your are missing any of the files, or your assemblies ar not done running yet, you can find a copy of the necessary files at `/cluster/projects/nn9986k/data/iyAthRosa1/assembly/` (in subfolders called 22x, 26x, 30x and 22x_scaffolded and 30x_scaffolded. 26x was not scaffolded in time).
+Run this code in the terminal command line on the hifiasm assemblies (assembly.hic.hap1.p_ctg.fa and assembly.hic.hap2.p_ctg.fa), on the scaffolded assemblies (hap1_scaffolds_final.fa and hap2_scaffolds_final.fa), and fill out the table below. If your are missing any of the files, or your assemblies ar not done running yet, you can find a copy of the necessary files at `/cluster/projects/nn9986k/data/assembly/`.
 
 ```
 eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
@@ -45,7 +45,7 @@ eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)"
 conda activate gfastats
 conda list
 ```
-gfastats version 1.3.6
+gfastats version 1.3.11
 
-|[Previous](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/05_YaHS.md)|[Next](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/07_BUSCO.md)|
+|[Previous](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/05_yahs.md)|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/07_busco.md)|
 |---|---|

@@ -45,7 +45,6 @@ sbatch /cluster/projects/nn9986k/scripts/do_assembly.sh \
 /cluster/projects/nn9986k/data/ggAmyRoux1.40x.pb.fastq.gz  
 ```
 
-
 When you have done this, you can submit to the cluster by typing `sh run.sh`.
  
 This will run for a while. When testing it ran for 50 minutes. As this step takes a bit longer, we have provided the necessary output in case your analysis didn't finish yet when you need it. You can monitor the progress with `squeue -u <username>`.

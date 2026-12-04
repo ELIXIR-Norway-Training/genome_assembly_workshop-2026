@@ -1,66 +1,90 @@
 # YaHS tutorial
 
-If Hifiasm has completetd, than congratulations: you have created your sawfly assembly! However, this is not the end of it. The next step is to combine the generated contigs into larger scaffolds. For this we will use **YaHS**. YaHS stands for “yet another Hi-C scaffolding tool”, and as the name implies, there are a lot of Hi-C scaffolders out there. However, we in EBP-Nor choose to use YaHS because it is fast, creates more contiguous scaffolds, with better genome statistics compared to other widely used scaffolders. To learn more about this, click [*here*](https://github.com/c-zhou/yahs), otherwise scroll down to start scaffolding your haplotype-resolved assemblies.
+If hifiasm has completetd, than congratulations: you have created your fungal assembly! However, this is not the end of it. While the goal here in this workshop is telomere-to-telomere genome assemblies, we might not always achieve that. Therefore it is good to know about scaffolding, how to combine the generated contigs into larger scaffolds. For this we will use **YaHS**. YaHS stands for “yet another Hi-C scaffolding tool”, and as the name implies, there is a lot of Hi-C scaffolders out there. However, YaHS because it is fast, creates more contiguous scaffolds, with better genome statistics compared to other widely used scaffolders. To learn more about this, click [*here*](https://github.com/c-zhou/yahs), otherwise scroll down to start scaffolding your haplotype-resolved assemblies.
 
 ## Scaffolding with YaHS
 
 ```
 #!/bin/bash
-#SBATCH --job-name=yahs
+#SBATCH --job-name=scaffolding
 #SBATCH --account=nn9986k
-#SBATCH --time=4:0:0
-#SBATCH --mem-per-cpu=20G
-#SBATCH --ntasks-per-node=5
+#SBATCH --time=1:0:0
+#SBATCH --mem-per-cpu=10G
+#SBATCH --ntasks-per-node=10
 
 eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 
 conda activate yahs
 
-REF=$1
+#basename=${1##*/}
+prefix=${4}
 
-[ -s $REF.bwt ] || bwa index $REF
+minibwa index $1
+samtools faidx $1
+minibwa map --hic \
+	-t 10 \
+	$1 \
+        $2 \
+	$3 \
+         |samtools view -b -o ${prefix}_mapping.bam 
+samtools sort \
+            -@10 \
+            -n \
+            -T ${prefix}_tmp_n \
+            -O bam \
+            -o ${prefix}_mapping.sorted.bam \
+            ${prefix}_mapping.bam
+        samtools fixmate -mr \
+            ${prefix}_mapping.sorted.bam \
+            ${prefix}_mapping.fixmate.bam
+        samtools sort \
+            -@10 \
+            -T hap1_hic_tmp \
+            -O bam \
+            -o ${prefix}_mapping.fixmate.sorted.bam \
+            ${prefix}_mapping.fixmate.bam
+        samtools markdup -rs \
+            -@10\
+            ${prefix}_mapping.fixmate.sorted.bam \
+            ${prefix}_mapping.markdup.bam \
+            2> hap1_hic_markdup.stats
+        samtools sort \
+            -@10 \
+            -n \
+            -T ${prefix}_temp_n \
+            -O bam \
+            -o ${prefix}_hic_markdup.sort_n.bam \
+            ${prefix}_mapping.markdup.bam
 
-SAMPLE=$2
-
-mkdir -p outs
-
-[ -s hic_markdup.sort_n.bam ] || bwa mem -t 8 -R '@RG\tSM:$SAMPLE\tID:$SAMPLE' -5SPM $REF \
-$3 $4 \
-|samtools view -buS - |samtools sort -@1 -n -T tmp_n -O bam - \
-|samtools fixmate -mr - -|samtools sort -@1 -T hic_tmp -O bam - |samtools markdup -rsS - -  2> hic_markdup.stats |samtools sort -n -@1 -n -T temp_n -O bam\
-> hic_markdup.sort_n.bam
-
-[ -s $REF.fai ] ||samtools faidx $REF
-
-if [ -s $SAMPLE.bin ]; then
-        yahs $REF $SAMPLE.bin -o $SAMPLE \
-        1> yahs_"`date +\%y\%m\%d_\%H\%M\%S`".out 2> yahs_"`date +\%y\%m\%d_\%H\%M\%S`".err
-else
-        yahs $REF hic_markdup.sort_n.bam -o $SAMPLE \
-        1> yahs_"`date +\%y\%m\%d_\%H\%M\%S`".out 2> yahs_"`date +\%y\%m\%d_\%H\%M\%S`".err
-fi
+        yahs $1 ${prefix}_mapping.markdup.bam \
+            -o ${prefix} \
+            1> yahs_${prefix}.out \
+            2> yahs_${prefix}.err
 
 ```
 
-Again, we have set up this script for you. Create a run.sh in your working folder (`/cluster/projects/nn9986k/work/<username>/assembly/yahs`) with this content (with `nano` for instance):
+Again, we have set up this script for you. Create a run.sh in your working folder (`/cluster/projects/nn9986k/work/<username>/scaffolding`) with this content (with `nano` for instance):
 
 ```
-ln -s ../hifiasm/iyAthRosa.hic.hap1.p_ctg.fa .
+sbatch /cluster/projects/nn9986k/scripts/scaffolding.sh \
+../assembly/assembly.hic.hap1.p_ctg.fa \
+/cluster/projects/nn9986k/data/ggAmyRoux1.50x.hic.R1.fastq.gz \
+/cluster/projects/nn9986k/data/ggAmyRoux1.50x.hic.R2.fastq.gz \
+hap1
 
-#or link from /cluster/projects/nn9986k/data/iyAthRosa1/assembly/22x/iyAthRosa.hic.hap1.p_ctg.fa if you are not done yet with the assembly (or from /cluster/projects/nn9986k/data/iyAthRosa1/assembly/26x or /cluster/projects/nn9986k/data/iyAthRosa1/assembly/30x)
+sbatch /cluster/projects/nn9986k/scripts/scaffolding.sh \
+../assembly/assembly.hic.hap2.p_ctg.fa \
+/cluster/projects/nn9986k/data/ggAmyRoux1.50x.hic.R1.fastq.gz \
+/cluster/projects/nn9986k/data/ggAmyRoux1.50x.hic.R2.fastq.gz \
+hap2
 
-sbatch /cluster/projects/nn9986k/scripts/run_yahs.sh iyAthRosa.hic.hap1.p_ctg.fa \
-iyAthRosa \
-/cluster/projects/nn9986k/data/iyAthRosa1/genomic_data/hic/ERR6054981_1_50x.fastq.gz \
-/cluster/projects/nn9986k/data/iyAthRosa1/genomic_data/hic/ERR6054981_2_50x.fastq.gz
 ```
 
-Make sure to check that you link the correct file from the correct folder!
 When you have done this, you can submit to the cluster by typing `sh run.sh`.
 
-When testing, this ran for 1.6 hours. You can monitor the progress with `squeue -u <username>`.
+When testing, this ran for 8 minutes. You can monitor the progress with `squeue -u <username>`.
 
-Here we have simplified matters a bit and we will only scaffold one of the haplotype assemblies using all the Hi-C data. Usually, we would filter the Hi-C data based on unique k-mers from each haplotype assembly in order to only scaffold using reads from the proper haplotype.
+The script above does quite a lot. It maps Hi-C data to the assembly, and then mark and removes duplicates, before the assembly is scaffolded.
 
 ## Software versions used
 ```
@@ -68,11 +92,11 @@ eval "$(/cluster/projects/nn9986k/miniconda3/bin/conda shell.bash hook)"
 conda activate yahs
 conda list
 ```
-bwa version 0.7.17 
+minibwa version 0.7
 
-samtools version 1.19.2
+samtools version 1.25
 
-yahs version 1.2a.2
+yahs version 1.2.2
 
-|[Previous](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/04_hifiasm.md)|[Next](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/06_gfastats.md)|
+|[Previous](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/04_hifiasm.md)|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/06_gfastats.md)|
 |---|---|
