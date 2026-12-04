@@ -32,7 +32,7 @@ screen genome --fasta $1 \
 cat $1 | python3 /cluster/projects/nn9986k/opt/fcs/fcs.py \
 --image /cluster/projects/nn9986k/opt/fcs/fcs-gx.sif \
 clean genome \
---action-report ./gx_out/*.fcs_gx_report.txt --output ${PREFIX}.decon.fasta --contam-fasta-out contam.fasta
+--action-report ./gx_out/${PREFIX}.${2}.fcs_gx_report.txt --output ${PREFIX}.decon.fasta --contam-fasta-out contam.fasta
 
 ```
 
@@ -50,7 +50,6 @@ Unfortunately this program requires a lot of memory to run (["approximately 470 
 Due to the limited number of bigmem nodes, we should coordinate this step so only a couple people submit to the cluster. Please let us know when you reached this point before submitting the job.
 
 After running the decontamination script, which foreign contaminants did you find?
-
 
 |[Previous](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/08_merqury.md)|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/10_manual_curation.md)|
 |---|---|

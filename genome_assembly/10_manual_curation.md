@@ -1,10 +1,13 @@
 # Rapid curation (2.0) tutorial
 
-Although hifiasm is a pretty good assembler and YaHS an equally good scaffolder, assembly errors do occur. Whether there are contigs that are misassembled, or scaffolds that are harder for the software to place, sometimes we need to manually curate the assemblies in order to reach the [desired standards](https://www.earthbiogenome.org/report-on-assembly-standards). To do this, we use the [**Rapid curation** suite](https://gitlab.com/wtsi-grit/rapid-curation/-/blob/main/README_software.md), developed by the GRIT team at the Wellcome Sanger Institute, and [**PretextView**](https://github.com/sanger-tol/PretextView), which you'll learn more about in the last tutorial, in combination with [Rapid curation 2.0](https://github.com/Nadolina/Rapid-curation-2.0). This last repository enable us to avoid the tedious TPF (Tile Path Format) editing the manuals and tutorials from the first [Rapid curation](https://gitlab.com/wtsi-grit/rapid-curation/-/blob/main/README_software.md) repository discusses. It is worth taking a look at them anyway, especially for how to interpret the Hi-C contact maps we will work with in the next stage. 
+Although hifiasm is a pretty good assembler and YaHS an equally good scaffolder, assembly errors do occur. Whether there are contigs that are misassembled, or scaffolds that are harder for the software to place, sometimes we need to manually curate the assemblies in order to reach the [desired standards](https://www.earthbiogenome.org/report-on-assembly-standards). 
 
-The Rapid curation 2.0 approach involves looking at both haplotypes simultaneously. This usually allows easier determination of sex chromosomes and small autosomal chromosomes (like the microchromosomes in birds). To read more about manual curation in general, you can take a look at [this publication](https://academic.oup.com/gigascience/article/10/1/giaa153/6072294).
+Here we will do a simplified version of the curation step, basically setting up some tracks that can be viewed in [**PretextView**](https://github.com/sanger-tol/PretextView). 
 
-Furthermore, when preparing this teaching material we noticed that Sanger has two new pipelines out that replaces the one above, [https://pipelines.tol.sanger.ac.uk/treeval](https://pipelines.tol.sanger.ac.uk/treeval) and [https://pipelines.tol.sanger.ac.uk/curationpretext](https://pipelines.tol.sanger.ac.uk/curationpretext). We were not able to test these yet, but some of the Singularity containers we use below are no longer available online, so if you want to do curation now, you should take a closer look at those pipelines instead.
+There are larger pipelines available to create the correct input, mainly from Sanger, [https://pipelines.tol.sanger.ac.uk/treeval](https://pipelines.tol.sanger.ac.uk/treeval) and [https://pipelines.tol.sanger.ac.uk/curationpretext](https://pipelines.tol.sanger.ac.uk/curationpretext). We have not able to test these yet, but they certainly are worth a second look.
+
+To read more about manual curation in general, you can take a look at [this publication](https://academic.oup.com/gigascience/article/10/1/giaa153/6072294).
+
 
 ## Running the Rapid curation suite
 
@@ -116,31 +119,22 @@ conda activate curation
 conda list
 ```
 
-deeptools version 3.5.5 
+deeptools version 4.1.0 
 
-pretextgraph version 0.0.6
+pretextgraph version 0.1.0
 
-pretextsnapshot version 0.0.4
+pretextsnapshot version 0.2.0
 
-pretextmap version 0.1.9 
+pretextmap version 0.2.4 
 
-ucsc-bigwigtobedgraph version 448
+ucsc-bigwigtobedgraph version 502
 
-bwa version 0.7.17 
+minibwa version 0.7 
 
-minimap2 version 2.27 
+minimap2 version 2.31 
 
-samtools version 1.19.2
-
-biopython version 1.83
-
-gfastats version 1.3.6
-
-pandas version 2.2.1
-
-mashmap 3.1.3
+samtools version 1.25
 
 
-
-|[Previous](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/09_FCS_GX.md)|[Next](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/11_PretextView.md)|
+|[Previous](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/day1_genome_assembly/09_decontamination.md)|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/11_pretextview.md)|
 |---|---|

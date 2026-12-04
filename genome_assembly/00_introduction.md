@@ -28,7 +28,7 @@ seqkit sample -p 0.0893 R1.fastq.gz -o ggAmyRoux1.50x.hic.R1.fastq.gz
 seqkit sample -p 0.0893 R2.fastq.gz -o ggAmyRoux1.50x.hic.R2.fastq.gz
 ```
 
-We have also uploaded [subsampled reads at Zenodo](https://doi.org/10.5281/zenodo.10867805) so that you can play around with this on your own.
+We have also uploaded [subsampled reads at Zenodo](https://doi.org/10.5281/zenodo.24835881) so that you can play around with this on your own.
 
 ## Package management
 
