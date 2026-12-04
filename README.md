@@ -14,10 +14,10 @@ The course is run on infrastructure provided by [Sigma2](https://www.sigma2.no/)
 ### 09:00-12:00 Assembly
 
 * 09:00-09:30 Introduction to whole-genome assembly and [introduction to the study system and infrastructure](genome_assembly/00_introduction.md)
-* 09:30-11:55 Assembling the yeast genome
-  * [GenomeScope2](genome_assembly/01_GenomeScope2.md)
-  * [Smudgeplot](genome_assembly/02_Smudgeplot.md)
-  * [HiFiAdapterFilt](genome_assembly/03_HiFiAdapterFilt.md)
+* 09:30-11:55 Assembling the fungus genome
+  * [counting k-mers(genome_assembly/01_kmers.md)
+  * [GenomeScope2](genome_assembly/02_genomescope.md)
+  * [Smudgeplot](genome_assembly/02_smudgeplot.md)
   * [hifiasm](genome_assembly/04_hifiasm.md)
   * [YaHS](genome_assembly/05_YaHS.md)
 * 11:55-12:00 Summary
@@ -41,6 +41,3 @@ The course is run on infrastructure provided by [Sigma2](https://www.sigma2.no/)
   * [The GRIT Rapid Curation suite](genome_assembly/10_Rapid_curation.md)
   * [Working in PretextView](genome_assembly/11_PretextView.md)
 * 15:50-16:00 Summary
-
-
-
