@@ -51,7 +51,7 @@ This analysis should finish in a handful of minutes (when testing it ran for 5 m
 
 A typical k-mer profile plot will look like this (this is the k-mer profile plot for Atlantic cod from EBP-Nor): 
 
-![genomescope_plot](genomescope2_linear_plot)
+![genomescope_plot](genomescope2_linear_plot.png)
 
 The peak on the extreme left are all the kmers that are the result of sequencing errors. The largest peak to the right indicates the homozygous parts of the genomes that account for identical k-mers between the two haplotypes. The smaller peak to the left are the heterozygous kmers, that differentiate the two haplotypes. The smaller bumps on the right are k-mers derived from repeats.
 
