@@ -4,6 +4,8 @@ There are many ways to view a Hi-C contact map, but today we are going to use Pr
 
 If you are unaware of how many chromosomes you do expect, you can search up your species on [https://goat.genomehubs.org/](https://goat.genomehubs.org/). This is a really useful website also for genome size and other characteristics of the genome. It might not always be clear exactly how many chromosomes you have based on the Hi-C contact map. Ideally, it is quite clear, but the real world is not always ideal.
 
+There is a good introduction to curation [here](https://pipelines.tol.sanger.ac.uk/events/2024/bga-curation-2024). However, below you will get a brief walkthrough. There's also a list of different resources [here](https://github.com/sanger-tol/curation-resources).
+
 ## How to curate your assemblies
 
 ### Step 1: Tweaking your settings
@@ -23,15 +25,15 @@ For this tutorial, turn on the **Gaps** extension, and turn the **Gamma Min** an
 
  ### Step 2: Moving scaffolds in PretextView
 
-For this step you´ll need a computer mouse. Before you do your first edit, try to orient yourself in the Hi-C contact map. Pressing **U** removes the main menu. Don´t worry, pressing **U** again brings it right back if you want to change any settings. 
+Before you do your first edit, try to orient yourself in the Hi-C contact map. Pressing **U** removes the main menu. Don´t worry, pressing **U** again brings it right back if you want to change any settings. 
 
-Try to move around in the contact map. Scrolling the mouse wheel zooms you in and out. You´ll notice that the zoom is not affected by where your cursor is, so how do we zoom in on one particular scaffold? By dragging the map and placing the area you want to look at in the centre of the screen. To drag the map, click and hold the right mouse button, and move the mouse around. Move around the map for a bit, and look at the scaffolds. Do some look fragmented? Move to the far right bottom corner of the contact map. Are there many smaller scaffolds there?
+Try to move around in the contact map. If you use a mouse, you can scroll with the mouse wheel enabling you to zoom in and out. You´ll notice that the zoom is not affected by where your cursor is, so how do we zoom in on one particular scaffold? By dragging the map and placing the area you want to look at in the centre of the screen. To drag the map, click and hold the right mouse button (or equivalent on a trackpad), and move the mouse around. Move around the map for a bit, and look at the scaffolds. Do some look fragmented? Move to the far right bottom corner of the contact map. Are there many smaller scaffolds there?
 
-When your comfortable with this movement, let's try to bring up some of the other menus! Pressing **E** activates "Edit mode". When this mode is active, the cursor changes. Do you see that the further away from the red diagonal you move, the larger an area of the scaffold is marked by green? This green indicator shows which part of the scaffold you are picking up. Try to make an edit! Cut out a chunk of a scaffold and move it someplace else in the contact map. Don´t worry about whether the edit is correct, we'll delete all the test edits before we start the proper curation process. 
+When your comfortable with this movement, let's try to bring up some of the other menus. Pressing **E** activates "Edit mode". When this mode is active, the cursor changes. Do you see that the further away from the red diagonal you move, the larger an area of the scaffold is marked by green? This green indicator shows which part of the scaffold you are picking up. Try to make an edit! Cut out a chunk of a scaffold and move it someplace else in the contact map. Don´t worry about whether the edit is correct, we'll delete all the test edits before we start the proper curation process. 
 
 Move to the far right of the contact map. Are there any smaller, unplaced scaffolds with clear, red contact signals that you think would go well in any of the larger scaffolds? Hover over them, press the space bar, and move the cursor without clicking the left button. When you have oriented yourself to where you want to place the unplaced scaffold, click the left cursor. If the piece fits best on the end of one of the larger squares, press **S** while in Edit mode to toggle the Snap function. Do you notice that the unplaced scaffold "travels" differently across the contact map, in a skipping motion? This lets you "snap" the unplaced scaffold in place at the end of the larger scaffolds. 
 
-Now that you know how to move around and make edits in PretextView, delete all your edits with **Q** while in Edit mode, and press **U** to check to see that all your test edits are gone. You are now ready to edit the assembly for real!
+Now that you know how to move around and make edits in PretextView, delete all your edits with **Q** while in Edit mode, and press **U** to check to see that all your test edits are gone. You are now ready to edit the assembly for real.
 
 Here are some different scenarios that you may encounter:
 
@@ -49,7 +51,7 @@ In some instances you'll want to invert segments in your chromosome sized scaffo
 
 ### Step 3: Painting your scaffolds
 
-You have made your edits, and now you hopefully have eight large scaffolds matching *Athalia rosae's* karyotype. Before finishing your assembly, you need to "paint" them. What does this mean? You need to mark which scaffolds are part of the same "super-scaffolds" or chromosomes, so they´ll all have the same name in the final FASTA. 
+You have made your edits, and now you hopefully have eight large scaffolds matching *Amylomyces rouxii's* karyotype. Before finishing your assembly, you need to "paint" them. What does this mean? You need to mark which scaffolds are part of the same "super-scaffolds" or chromosomes, so they´ll all have the same name in the final FASTA. 
 
 Before painting the scaffolds, tag them with either Hap_1 or Hap_2 as mention on [https://github.com/Nadolina/Rapid-curation-2.0](https://github.com/Nadolina/Rapid-curation-2.0). Enter tagging mode by pressing **M**, and scroll through the tags by right and left arrows.
 
@@ -70,7 +72,7 @@ Press **U** to bring up the main menu. Press the "Generate AGP" button, and crea
 Bring the AGP file back to your Saga working directory by opening another terminal window. When you are in the right location, modify the command below to copy your file:
 
 ```
-scp -r out.pretext.agp <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<USERNAME>/assembly/curation
+scp -r out.pretext.agp <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<USERNAME>/curation
 ```
 
 Enter your password and the file will be transferred to the directory. 
@@ -110,5 +112,5 @@ And now you are left with a complete, curated, haplotype resolved whole-genome a
 ![leo_gif](https://user-images.githubusercontent.com/110542053/206199166-141c2f3b-2f9c-42a4-913f-62e3913511fa.gif)
 
 
-|[Previous](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/10_Rapid_curation.md)|
+|[Previous](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/10_manual_curation.md)|
 |---|

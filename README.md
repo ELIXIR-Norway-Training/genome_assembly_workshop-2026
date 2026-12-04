@@ -19,7 +19,7 @@ The course is run on infrastructure provided by [Sigma2](https://www.sigma2.no/)
   * [GenomeScope2](genome_assembly/02_genomescope.md)
   * [Smudgeplot](genome_assembly/02_smudgeplot.md)
   * [hifiasm](genome_assembly/04_hifiasm.md)
-  * [YaHS](genome_assembly/05_YaHS.md)
+  * [YaHS](genome_assembly/05_yahs.md)
 * 11:55-12:00 Summary
 
 ### 12:00-13:00 Lunch
@@ -28,8 +28,8 @@ The course is run on infrastructure provided by [Sigma2](https://www.sigma2.no/)
 * 13:00-13:15 Introduction to assembly validation
 * 13:15-13:55 Interpreting assembly validation results
   * [gfastats](genome_assembly/06_gfastats.md)
-  * [BUSCO](genome_assembly/07_BUSCO.md)
-  * [Merqury](genome_assembly/08_Merqury.md)
+  * [BUSCO](genome_assembly/07_busco.md)
+  * [Merqury](genome_assembly/08_merqury.md)
 * 13:55-14:00 Summary
 
 ### 14:00-14:15 Break
@@ -37,7 +37,7 @@ The course is run on infrastructure provided by [Sigma2](https://www.sigma2.no/)
 ### 14:15-16:00 Decontamination and manual curation
 * 14:15-14:30 Introduction to decontamination and manual curation
 * 14:30-15:50 Decontaminating and curating the yeast genome
-  * [FCS-GX](genome_assembly/09_FCS_GX.md)
-  * [The GRIT Rapid Curation suite](genome_assembly/10_Rapid_curation.md)
-  * [Working in PretextView](genome_assembly/11_PretextView.md)
+  * [FCS-GX](genome_assembly/09_decontaminaion.md)
+  * [Preparing for manual curation](genome_assembly/10_manual_curation.md)
+  * [Working in PretextView](genome_assembly/11_pretextview.md)
 * 15:50-16:00 Summary
