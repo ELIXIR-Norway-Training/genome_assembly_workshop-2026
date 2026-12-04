@@ -8,51 +8,36 @@ The creators of GenomeScope2 created another way to visualize and estimate the p
 #!/bin/bash
 #SBATCH --job-name=smudgeplot
 #SBATCH --account=nn9986k
-#SBATCH --time=4:0:0
-#SBATCH --mem-per-cpu=20G
-#SBATCH --ntasks-per-node=5
+#SBATCH --time=1:0:0
+#SBATCH --mem-per-cpu=10G
+#SBATCH --ntasks-per-node=10
 
 eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 
-conda activate smudgescope
+conda activate smudgeplot
 
-#reads as fastq
-reads=$1
-k=21
-ploidy=2
+prefix=${1}
+ploidy=${2}
 
-mkdir -p tmp
-echo $reads > FILES
-
-[ -s reads.kmc_suf ] || kmc -k$k -t5 -m38 -ci1 -cs10000 @FILES reads tmp/
-
-[ -s reads.histo ] || kmc_tools transform reads histogram reads.histo -cx10000
-
-L=$(smudgeplot.py cutoff reads.histo L)
-U=$(smudgeplot.py cutoff reads.histo U)
-echo $L $U # these need to be sane values
-# L should be like 20 - 200
-# U should be like 500 - 3000
-
-kmc_tools transform reads -ci"$L" -cx"$U" dump -s kmcdb_L"$L"_U"$U".dump
-smudgeplot.py hetkmers -o kmcdb_L"$L"_U"$U" < kmcdb_L"$L"_U"$U".dump
-
-smudgeplot.py plot kmcdb_L"$L"_U"$U"_coverages.tsv
+smudgeplot hetmers ../kmers/${prefix}_reads.kmer.db -L 10 -t 10 -o ${prefix}_smudgeplot_pairs
+smudgeplot all ${prefix}_smudgeplot_pairs.smu -o ${prefix}
 ```
 
 We have set up this script for you. What you need to do is to create a run.sh in your working folder (`/cluster/projects/nn9986k/work/<username>/assembly/smudgeplot`) with this content (with `nano` for instance): 
  
 ```
-sbatch /cluster/projects/nn9986k/scripts/run_smudgeplot.sh /cluster/projects/nn9986k/data/iyAthRosa1/genomic_data/pacbio/ERR6548410_22x.fastq.gz
+sbatch /cluster/projects/nn9986k/scripts/smudgeplot.sh pacbio 
+sbatch /cluster/projects/nn9986k/scripts/smudgeplot.sh ont 
 ```
 
 When you have done this, you can submit to the cluster by typing `sh run.sh`.
+
+One thing for you to be aware of, is that in both this and the GenomeScope2 script, we input the path to the k-mers directly in the script. This is fine if you know what you are doing and/or follow along here, but it might not be the best way of doing this. 
  
 This ran for a bit more than an hour when testing, so you should continue with the next exercise and come back to this later. You can monitor the progress with `squeue -u <username>`.
 
 Smudgeplot produces several files in addition to the plot itself. You can for instance look at `smudgeplot_verbose_summary.txt` which contain the same information as the plot, but in text format.
 
-  
 ## Interpreting your smudgeplot
 
 This is a smudgeplot generated for the EBP-Nor river lamprey (*Lampetra fluviatilis*):
@@ -78,14 +63,11 @@ You can look at the plot [here](smudgeplot_smudgeplot_log10.png).
 ## Software versions used
 ```
 eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
-conda activate smudgescope
+conda activate smudgeplot
 conda list
 ```
-kmc version 3.2.1
-
-genomescope2 version 2.0
-
+fastk version 1.2
 smudgeplot version 0.2.5
 
-|[Previous](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/01_GenomeScope2.md)|[Next](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/03_HiFiAdapterFilt.md)|
+|[Previous](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/02_genomescope.md)|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/04_hifiasm.md)|
 |---|---|

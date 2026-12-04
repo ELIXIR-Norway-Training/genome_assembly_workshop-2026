@@ -77,11 +77,11 @@ We also try to give links to relevant GitHub repositories and publications/prepr
 ## Logging into Saga
 
 You should be able to log into Saga by typing this on the command line:
-ssh <username>@saga.sigma2.no
+`ssh <username>@saga.sigma2.no`
 
 Then you can navigate to the working area: 
 `cd /cluster/projects/nn9986k/work/`
 
 
-|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/01_GenomeScope2.md)|
+|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/01_kmers.md)|
 |---|
