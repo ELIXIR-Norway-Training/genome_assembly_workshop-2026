@@ -15,7 +15,7 @@ The course is run on infrastructure provided by [Sigma2](https://www.sigma2.no/)
 
 * 09:00-09:30 Introduction to whole-genome assembly and [introduction to the study system and infrastructure](genome_assembly/00_introduction.md)
 * 09:30-11:55 Assembling the fungus genome
-  * [counting k-mers(genome_assembly/01_kmers.md)
+  * [counting k-mers](genome_assembly/01_kmers.md)
   * [GenomeScope2](genome_assembly/02_genomescope.md)
   * [Smudgeplot](genome_assembly/02_smudgeplot.md)
   * [hifiasm](genome_assembly/04_hifiasm.md)
