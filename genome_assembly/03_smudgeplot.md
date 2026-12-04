@@ -54,11 +54,10 @@ scp -r <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<username>/smudg
 #scp -r <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<username>/smudgeplot/"*.png" .
 ```
 
-We also have a set of backups at `/cluster/projects/nn9986k/data/iyAthRosa1/smudgeplot` which you can look at instead if there were some issues with your job.
+We also have a set of backups at `/cluster/projects/nn9986k/data/smudgeplot` which you can look at instead if there were some issues with your job.
 
-(And we have uploaded them here: [smudgeplot_smudgeplot.png](smudgeplot_smudgeplot.png) and [smudgeplot_smudgeplot_log10.png](smudgeplot_smudgeplot_log10.png).)
+(And we have uploaded them here: [ont_smudgeplot.png](ont_smudgeplot.png), [ont_smudgeplot_log10.png](ont_smudgeplot_log10.png), [pacbio_smudgeplot.png](pacbio_smudgeplot.png) and [pacbio_smudgeplot_log10.png](pacbio_smudgeplot_log10.png).)
 
-You can look at the plot [here](smudgeplot_smudgeplot_log10.png).
 
 ## Software versions used
 ```
@@ -67,7 +66,8 @@ conda activate smudgeplot
 conda list
 ```
 fastk version 1.2
-smudgeplot version 0.2.5
+
+smudgeplot version 0.5.3
 
 |[Previous](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/02_genomescope.md)|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/04_hifiasm.md)|
 |---|---|

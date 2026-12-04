@@ -59,5 +59,5 @@ git clone -b hybrid_v1 https://github.com/chhylp123/hifiasm.git
 ```
 
 
-|[Previous](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/03_HiFiAdapterFilt.md)|[Next](https://github.com/ebp-nor/workshop-2024/blob/main/day1_genome_assembly/05_YaHS.md)|
+|[Previous](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/03_smudgeplot.md)|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/05_yahs.md)|
 |---|---|
