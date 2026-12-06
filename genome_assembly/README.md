@@ -1,46 +1,44 @@
-# Genome assembly, curation and validation - workshop 2024
+# Telomere-to-telomere genome assembly - workshop 2026
 
-This repository contains the course materials for the EBP-Nor Genome Assembly Workshop that was given in connection with the [Norwegian Biodiversity Genomics & Conference](https://www.ebpnor.org/english/conference/). The course is run on infrastructure provdided by [Sigma2](https://www.sigma2.no/).
+This repository contains the course materials for the telomere-to-telomere genome assembly given at [OBiWOW 2026](https://www.mn.uio.no/bils/english/events/oslo-bioinfomatics-week/oslo-bioinformatics-workshop-week-2026/). 
 
-You can grab the slides [here](Genome_assembly_annotation_comparative_genomics_day_1.pdf).
+This course is given by [ELIXIR Norway](https://elixir.no/) and builds on material developed in and for [EBP-Nor](https://www.ebpnor.org/). 
 
-To set up password, go here: [https://www.metacenter.no/user/reset/](https://www.metacenter.no/user/reset/).
+The course is run on infrastructure provided by [Sigma2](https://www.sigma2.no/).
 
-This workshop is sponsored by [EBP-Nor](https://www.ebpnor.org/), [Norbis](https://norbis.w.uib.no/) and [Elixir](https://elixir.no/).
+A PDF version of the slides can be viewed [here](Telomere-to-telomere_genome_assembly.pdf)
 
-<img src="../day3_comparative_genomics/EBP_Nor-orig.png" alt="EBP_Nor logo" width="300"/> <img src="../data/Elixir.no.logo.png" alt="Elixir.no logo" width="200"/> 
+<img src="data/EBP_Nor-orig.png" alt="EBP_Nor logo" width="300"/> <img src="data/Elixir.no.logo.png" alt="Elixir.no logo" width="200"/> 
 
 ## Genome assembly, curation and validation - Schedule
 
 ### 09:00-12:00 Assembly
 
 * 09:00-09:30 Introduction to whole-genome assembly and [introduction to the study system and infrastructure](00_introduction.md)
-* 09:30-11:55 Assembling the sawfly genome
-  * [GenomeScope2](01_GenomeScope2.md)
-  * [Smudgeplot](02_Smudgeplot.md)
-  * [HiFiAdapterFilt](03_HiFiAdapterFilt.md)
+* 09:30-11:55 Assembling the fungus genome
+  * [counting k-mers](01_kmers.md)
+  * [GenomeScope2](02_genomescope.md)
+  * [Smudgeplot](02_smudgeplot.md)
   * [hifiasm](04_hifiasm.md)
-  * [YaHS](05_YaHS.md)
-  * Coffee break 10:00-10:15
+  * [YaHS](05_yahs.md)
 * 11:55-12:00 Summary
 
-### 12:00-13:00 Lunch break
+### 12:00-13:00 Lunch
 
 ### 13:00-14:00 Validation
 * 13:00-13:15 Introduction to assembly validation
 * 13:15-13:55 Interpreting assembly validation results
   * [gfastats](06_gfastats.md)
-  * [BUSCO](07_BUSCO.md)
-  * [Merqury](08_Merqury.md)
+  * [BUSCO](07_busco.md)
+  * [Merqury](08_merqury.md)
 * 13:55-14:00 Summary
 
-### 14:00-14:15 Coffee break
+### 14:00-14:15 Break
 
 ### 14:15-16:00 Decontamination and manual curation
 * 14:15-14:30 Introduction to decontamination and manual curation
-* 14:30-15:50 Decontaminating and curating the sawfly genome
-  * [FCS-GX](09_FCS_GX.md)
-  * [The GRIT Rapid Curation suite](10_Rapid_curation.md)
-  * [Working in PretextView](11_PretextView.md)
+* 14:30-15:50 Decontaminating and curating the yeast genome
+  * [FCS-GX](09_decontaminaion.md)
+  * [Preparing for manual curation](10_manual_curation.md)
+  * [Working in PretextView](11_pretextview.md)
 * 15:50-16:00 Summary
-
