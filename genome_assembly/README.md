@@ -8,7 +8,7 @@ The course is run on infrastructure provided by [Sigma2](https://www.sigma2.no/)
 
 A PDF version of the slides can be viewed [here](Telomere-to-telomere_genome_assembly.pdf)
 
-<img src="data/EBP_Nor-orig.png" alt="EBP_Nor logo" width="300"/> <img src="data/Elixir.no.logo.png" alt="Elixir.no logo" width="200"/> 
+<img src="https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/tree/main/data/EBP_Nor-orig.png" alt="EBP_Nor logo" width="300"/> <img src="https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/tree/main/data/Elixir.no.logo.png" alt="Elixir.no logo" width="200"/> 
 
 ## Genome assembly, curation and validation - Schedule
 
