@@ -106,6 +106,10 @@ ruby /cluster/projects/nn9986k/opt/Rapid-curation-2.0/update_mapping.rb --fasta 
 
 And now you are left with a complete, curated, haplotype resolved whole-genome assembly! Congratulations, you champ!
 
+As mentioned during this workshop, agentic AI was used to create two reports. One on the [amount of T2T genome assemblies](T2T_report.html) reported in Scientific Data (and haplotype-resolved assemblies) and one on [subsampling the *Amylomyces rouxii* sequencing data](subsample_report.html). These were created basically due to curiosity, what can agentic AI do today?, and also due to wanting to get some more background data. As always, all reports/publictions should be treated critically, but they might give some insights that would otherwise require substantial investment in time and effort for a human. If you have time, please take a look and we can discuss aspects of them.
+
+
+
 ![leo_gif](https://user-images.githubusercontent.com/110542053/206199166-141c2f3b-2f9c-42a4-913f-62e3913511fa.gif)
 
 
