@@ -41,9 +41,6 @@ Here are some different scenarios that you may encounter:
 
 No worries, just enter Edit mode, toggle the snap function, and snap the unplaced scaffold onto the end of the larger chromosome sized scaffold. 
 
-#### "Some of my unplaced scaffolds have ambiguous contact signals, what do I do?"
-
-Ask us for help! You can also read more about these ambiguous signals in GRIT´s documentation [here](https://gitlab.com/wtsi-grit/rapid-curation/-/blob/main/PretextView%20-%20Tutorial.pdf). 
 
 #### "I want to make edits within one of the larger scaffolds, what do I do"
 
@@ -51,9 +48,9 @@ In some instances you'll want to invert segments in your chromosome sized scaffo
 
 ### Step 3: Painting your scaffolds
 
-You have made your edits, and now you hopefully have eight large scaffolds matching *Amylomyces rouxii's* karyotype. Before finishing your assembly, you need to "paint" them. What does this mean? You need to mark which scaffolds are part of the same "super-scaffolds" or chromosomes, so they´ll all have the same name in the final FASTA. 
+You have made your edits, and now you hopefully have about 10 large scaffolds matching *Amylomyces rouxii's* karyotype. Before finishing your assembly, you need to "paint" them. What does this mean? You need to mark which scaffolds are part of the same "super-scaffolds" or chromosomes, so they´ll all have the same name in the final FASTA. 
 
-Before painting the scaffolds, tag them with either Hap_1 or Hap_2 as mention on [https://github.com/Nadolina/Rapid-curation-2.0](https://github.com/Nadolina/Rapid-curation-2.0). Enter tagging mode by pressing **M**, and scroll through the tags by right and left arrows.
+Before painting the scaffolds, tag them with either Hap_1 or Hap_2. Enter tagging mode by pressing **M**, and scroll through the tags by right and left arrows.
 
 Enter the "Scaffold Edit Mode" by pressing **S**. Go to the bottom right corner, and left click on the smallest scaffold you want to include as a chromosome. 
 

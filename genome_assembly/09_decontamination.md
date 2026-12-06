@@ -49,7 +49,7 @@ Unfortunately this program requires a lot of memory to run (["approximately 470 
 
 Due to the limited number of bigmem nodes, we should coordinate this step so only a couple people submit to the cluster. Please let us know when you reached this point before submitting the job.
 
-After running the decontamination script, which foreign contaminants did you find?
+After running the decontamination script, which foreign contaminants did you find, if any?
 
 |[Previous](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/08_merqury.md)|[Next](https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/10_manual_curation.md)|
 |---|---|

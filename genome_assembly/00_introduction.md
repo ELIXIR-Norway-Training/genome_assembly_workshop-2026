@@ -14,12 +14,11 @@ The material for this workshop is written in a way that you can work through it 
 Please read both the text and the scripts carefully. If you want to see what a certain program does, you can generally try running it without any arguments. This will in general show you information about the program, and its parameters. Please don't hesitate to ask questions if you want to know more, or if anything is unclear.
 
 ## Our dataset
-The fungi *Amylomyces rouxii*, a filamentous fungus, is found across the world, but maybe most known for breaking down starches and usage in traditional Asian fermentation. 
+The fungi *Amylomyces rouxii*, a filamentous fungus, is found across the world, but maybe most known for breaking down starches and usage in traditional Asian fermentation. One disclaimer here is that we don't actually understand exactly how and why the genome of this species is as it is. Most [Mucoromycota](https://en.wikipedia.org/wiki/Mucoromycotina) live as haploid, with one copy of their genome. In certain conditions they can have sex, and exchange genetic material. This particular species, *Amylomyces rouxii*, has two copies of its genome. This is likely due to a whole genome duplication, but we are not completely sure. In this workshop we will treat it as diploid, because that serve our purposes, but that might not be correct biologically.  
 
 The [EBP-Nor project](https://www.ebpnor.org/) has sequenced this species, and provide the data on [ENA](https://www.ebi.ac.uk/ena/browser/view/PRJEB131489). This data has been downsampled to enable quicker assembly, so that the different stages can be run through in one day. 
 
-The genome itself is around 40 Mb. The ONT data is 7.9 Gb which is around 190x coverage, the PacBio data is 2.8 Gb, which is aroud 70x coverage and the Hi-C data is 22.45 Gb, which is 560x coverage. This has been downsampled to 50x ONT, 40x PacBio and 50x Hi-C using [seqkit](https://bioinf.shenwei.me/seqkit/) for example like this:
-
+The (haploid) genome itself is around 40 Mb. The ONT data is 7.9 Gb which is around 190x coverage, the PacBio data is 2.8 Gb, which is aroud 70x coverage and the Hi-C data is 22.45 Gb, which is 560x coverage. This has been downsampled to 50x ONT, 40x PacBio and 50x Hi-C using [seqkit](https://bioinf.shenwei.me/seqkit/) for example like this:
 
 ```
 seqkit sample -p 0.256 ggAmyRoux1.sup.ont.fastq.gz -o ggAmyRoux1.50x.ont.fastq.gz
