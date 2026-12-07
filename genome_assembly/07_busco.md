@@ -30,7 +30,7 @@ busco -c 5 -i ${origdir}/$1 -l /cluster/projects/nn9986k/opt/busco_downloads/muc
 
 We would like you to run BUSCO in both the `assembly` and `scaffolding` folders. 
 
-Make a new `run.sh` file with `nano run.sh`, and write something like this there:
+Make a new `run_busco.sh` file with `nano run_busco.sh`, and write something like this there:
 
 ```
 sbatch /cluster/projects/nn9986k/scripts/busco.sh <assembly.fa>
@@ -38,7 +38,7 @@ sbatch /cluster/projects/nn9986k/scripts/busco.sh <assembly.fa>
 
 The script will make a subfolder with the results (look at the file called `busco.out` in the subfolder).
 
-When you have done this, you can submit to the cluster by typing `sh run.sh`. Running this took about 13 minutes.
+When you have done this, you can submit to the cluster by typing `sh run_busco.sh`. Running this took about 13 minutes.
 
 
 ## Reviewing the BUSCO results
