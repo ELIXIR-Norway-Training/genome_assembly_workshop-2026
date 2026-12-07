@@ -69,7 +69,7 @@ Press **U** to bring up the main menu. Press the "Generate AGP" button, and crea
 Bring the AGP file back to your Saga working directory by opening another terminal window. When you are in the right location, modify the command below to copy your file:
 
 ```
-scp -r out.pretext.agp <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<USERNAME>/curation
+scp -r final.pretext.agp_1 <username>@saga.sigma2.no:/cluster/projects/nn9986k/work/<USERNAME>/curation
 ```
 
 Enter your password and the file will be transferred to the directory. 
@@ -79,32 +79,14 @@ Enter your password and the file will be transferred to the directory.
 Create a script like the one below (you could call it `process_agp.sh` or similiar). You might have to change some text depending on what you used as input files.
 
 ```
-cat iyAthRosa_30x.pretext.agp_1 |sed "s/H1_/H1\./g" |sed "s/H2_/H2\./g" > out.pretext.agp_1.fix
-
-cat data/ref.fa |sed "s/H1_/H1\./g" |sed "s/H2_/H2\./g" > ref.fix.fa
-
 eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
 
 conda activate curation
-
-sh /cluster/projects/nn9986k/opt/Rapid-curation-2.0/curation_2.0_pipe.sh -f ref.fix.fa -a out.pretext.agp_1.fix
-```
-You can then run mashmap to map the two haps towards each other, and rename the entries in hap_2 (you could add this to the script above):
-
-```
-eval "$(/cluster/projects/nn9986k/miniforge3/bin/conda shell.bash hook)" 
-
-conda activate curation
-
-sh /cluster/projects/nn9986k/opt/Rapid-curation-2.0/hap2_hap1_ID_mapping.sh Hap_1/hap.chr_level.fa Hap_2/hap.chr_level.fa
-
-# Update names in haplotype 2 to match haplotype 1
-ruby /cluster/projects/nn9986k/opt/Rapid-curation-2.0/update_mapping.rb --fasta Hap_2/hap.chr_level.fa \
---mashmap_table hap2_hap1.tsv > Hap_2/hap.chr_level_renamed.fa
+pretext-to-asm -a ref.fa -p final.pretext.agp_1 -o test.1.fa
 
 ```
 
-And now you are left with a complete, curated, haplotype resolved whole-genome assembly! Congratulations, you champ!
+And now you are left with a complete, curated, haplotype resolved whole-genome assembly.
 
 As mentioned during this workshop, agentic AI was used to create two reports. One on the [amount of T2T genome assemblies]( https://htmlpreview.github.io/?https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/T2T_report.html) reported in Scientific Data (and haplotype-resolved assemblies) and one on [subsampling the *Amylomyces rouxii* sequencing data]( https://htmlpreview.github.io/?https://github.com/ELIXIR-Norway-Training/genome_assembly_workshop-2026/blob/main/genome_assembly/subsample_report.html). These were created basically due to curiosity, what can agentic AI do today?, and also due to wanting to get some more background data. As always, all reports/publictions should be treated critically, but they might give some insights that would otherwise require substantial investment in time and effort for a human. If you have time, please take a look and we can discuss aspects of them.
 
