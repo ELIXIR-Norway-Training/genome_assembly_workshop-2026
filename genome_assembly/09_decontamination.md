@@ -36,7 +36,7 @@ clean genome \
 
 ```
 
-As we have done earlier, we have set up this script for you. Create a run.sh in your working folder (`/projects/ec146/work/<username>/assembly/fcsgx`) with this content (with `nano` for instance):
+As we have done earlier, we have set up this script for you. Create a run.sh in your working folder (`/cluster/projects/nn9986k/$USERNAME/decontamination`) with this content (with `nano` for instance):
 
 ```
 sbatch /cluster/projects/nn9986k/scripts/decontamination.sh  assembly.fasta \
