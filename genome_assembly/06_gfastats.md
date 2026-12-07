@@ -37,7 +37,7 @@ Why do you think each of these metrics are important for evaluating the quality 
 
 Compare the metrics of the different assemblies to each other, and discuss with your neighbour. 
 
-The sequencing data and approach used in this tutorial was chosen to be able to fulfill the criteria/standards for the Earth Biogenome Project. You can review these standards [here](https://www.earthbiogenome.org/assembly-standards). Does this assembly or these assemblies fulfill the N50 contig length criterium?
+The sequencing data and approach used in this tutorial was chosen to be able to fulfill the criteria/standards for the Earth Biogenome Project. You can review these standards [here](https://www.earthbiogenome.org/report-on-assembly-standards). Does this assembly or these assemblies fulfill the N50 contig length criterium?
 
 ## Software versions used
 ```
